@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* Only the Arabic and Latin files, served from the site itself. */
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: "Baloo Bhaijaan";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("@fontsource-variable/baloo-bhaijaan-2/files/baloo-bhaijaan-2-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Baloo Bhaijaan";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("@fontsource-variable/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+
+@theme {
+  --font-sans: "Plex Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Baloo Bhaijaan", "Plex Arabic", sans-serif;
+
+  --color-ink: #21181b;
+  --color-soft: #63565a;
+  --color-line: #d9d1d3;
+  --color-sumac: #6e1a34;
+  --color-sumac-deep: #571329;
+
+  /* One spice for each part of the price. */
+  --color-turmeric: #f0b43c;
+  --color-cardamom: #b9c99a;
+  --color-cinnamon: #c07a4a;
+  --color-pepper: #34383b;
+  --color-paprika: #e4572e;
+  --color-salt: #f3cfc8;
+  --color-parsley: #43a86b;
+
+  --color-gain: #14683a;
+  --color-loss: #b3211a;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2 {
+    @apply font-display leading-tight;
+    text-wrap: balance;
+  }
+  button,
+  select,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+  button,
+  select,
+  [type="range"],
+  [type="radio"],
+  [type="checkbox"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-turmeric);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field {
+    @apply flex h-11 w-full items-center rounded-lg border border-line bg-white transition-colors;
+  }
+  .field:hover {
+    border-color: #a99a9f;
+  }
+  .field:focus-within {
+    border-color: var(--color-sumac);
+    box-shadow: 0 0 0 3px rgb(110 26 52 / 0.16);
+  }
+  .field :is(input, select) {
+    @apply h-full min-w-0 bg-transparent px-3;
+    outline: none;
+  }
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 font-semibold transition-colors;
+  }
+}
+
+/* The spices settle when a number changes. */
+.settle {
+  transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+/* The slider looks the same in every browser. */
+.trial {
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+}
+.trial::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.4);
+}
+.trial::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.4);
+}
+.trial::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.trial::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
